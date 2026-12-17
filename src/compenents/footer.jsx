@@ -65,7 +65,6 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Centered Copyright */}
         <div className="text-center font-medium text-sm text-gray-800">
           Copyright &copy; 2023 Summarist.
         </div>

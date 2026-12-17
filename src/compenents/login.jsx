@@ -79,7 +79,7 @@ export default function LoginModalButton({ isOpen, onOpen, onClose }) {
     }
   };
 
-  // Guest (Anonymous) Login
+  
   const handleGuestLogin = async () => {
     setError("");
     setLoading(true);
@@ -94,7 +94,7 @@ export default function LoginModalButton({ isOpen, onOpen, onClose }) {
     }
   };
 
-  // Password Reset
+  
   const handleForgotPassword = async () => {
     if (!email) {
       setError("Enter your email address above first to reset your password.");
@@ -111,7 +111,7 @@ export default function LoginModalButton({ isOpen, onOpen, onClose }) {
 
   return (
     <>
-      {/* Green rectangular Login button */}
+      
       <button
         type="button"
         onClick={onOpen}
@@ -120,7 +120,6 @@ export default function LoginModalButton({ isOpen, onOpen, onClose }) {
         Login
       </button>
 
-      {/* Popup Modal */}
        {isOpen && (
   loading ? (
     <LoginModalSkeleton showModal={true} isSignUp={isSignUp} />
@@ -133,7 +132,7 @@ export default function LoginModalButton({ isOpen, onOpen, onClose }) {
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-md rounded-lg bg-white p-6 text-gray-900 shadow-xl"
           >
-            {/* Close button */}
+
             <button
               type="button"
               onClick={handleClose}
@@ -159,7 +158,6 @@ export default function LoginModalButton({ isOpen, onOpen, onClose }) {
               </div>
             )}
 
-            {/* Guest login (shown on Login view) */}
             {!isSignUp && (
               <>
                 <button
@@ -175,7 +173,6 @@ export default function LoginModalButton({ isOpen, onOpen, onClose }) {
               </>
             )}
 
-            {/* Google login */}
             <button
               type="button"
               disabled={loading}
@@ -194,7 +191,6 @@ export default function LoginModalButton({ isOpen, onOpen, onClose }) {
 
             <div className="my-4 text-center text-sm text-gray-500">or</div>
 
-            {/* Email & Password form */}
             <form onSubmit={handleEmailAuth} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -237,7 +233,6 @@ export default function LoginModalButton({ isOpen, onOpen, onClose }) {
               </button>
             </form>
 
-            {/* Footer links */}
             <div className="mt-4 text-center space-y-2 text-sm">
               {!isSignUp && (
                 <div>

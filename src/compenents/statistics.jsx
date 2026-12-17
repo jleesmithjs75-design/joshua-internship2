@@ -21,7 +21,7 @@ export default function Statistics() {
 
   return (
     <section className="max-w-5xl mx-auto px-6 py-12 space-y-16">
-      {/* First Block: Headings on Left, Gray Percentage Box on Right */}
+      
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 ">
         <div className="space-y-3">
           {topHeadings.map((text, index) => (
@@ -56,7 +56,6 @@ export default function Statistics() {
         </div>
       </div>
 
-      {/* Second Block: Gray Percentage Box on Left, Headings on Right */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-18 items-center">
         <div className="bg-gray-200 p-8 rounded-lg space-y-6 order-2 md:order-1">
           <div className="flex items-start gap-4">

@@ -49,7 +49,6 @@ export default function Reviews() {
             key={index}
             className="bg-[#fff3d7] p-6 rounded-md space-y-2"
           >
-            {/* Header row: Name + 5 Blue/Gold Stars */}
             <div className="flex items-center gap-2">
               <span className="font-medium text-gray-900">{review.name}</span>
               <div className="flex items-center text-[#0564f1]" aria-label="5 out of 5 stars">
@@ -65,7 +64,6 @@ export default function Reviews() {
               </div>
             </div>
 
-            {/* Review Body */}
             <p className="text-gray-700 leading-relaxed">{review.text}</p>
           </div>
         ))}

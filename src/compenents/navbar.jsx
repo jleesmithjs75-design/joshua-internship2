@@ -39,7 +39,6 @@ export default function Navbar({ onOpenLogin }) {
           />
         </a>
 
-        {/* Desktop Links */}
         <ul className="hidden md:flex items-center gap-8 ml-auto">
           {navLinks.map((link) => (
             <li key={link.label}>
@@ -58,7 +57,6 @@ export default function Navbar({ onOpenLogin }) {
           ))}
         </ul>
 
-        {/* Mobile Hamburger Button */}
         <button
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
@@ -78,7 +76,6 @@ export default function Navbar({ onOpenLogin }) {
         </button>
       </div>
 
-      {/* Mobile Dropdown Menu */}
       {menuOpen && (
         <div className="md:hidden bg-white border-t border-gray-200 px-6 py-4 mt-4 space-y-4 shadow-md">
           <ul className="flex flex-col space-y-3">

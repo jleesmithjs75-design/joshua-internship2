@@ -10,7 +10,7 @@ function header() {
   </h2>
 
   <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-    {/* Column 1 */}
+    
     <div className="flex flex-col items-center">
       <IoDocumentTextSharp size={48} className="mb-4 text-gray-900"  />
       <h3 className="text-3xl font-semibold text-gray-900 mb-2">
@@ -23,7 +23,7 @@ function header() {
       </p>
     </div>
 
-    {/* Column 2 */}
+    
     <div className="flex flex-col items-center">
      <BsFillLightbulbFill size={48} className="mb-4 text-gray-900" />
       <h3 className="text-3xl font-semibold text-gray-900 mb-2">
@@ -34,7 +34,7 @@ function header() {
       </p>
     </div>
 
-    {/* Column 3 */}
+    
     <div className="flex flex-col items-center">
       <FaMicrophone size={48} className="mb-4 text-gray-900" />
       <h3 className="text-3xl font-semibold text-gray-900 mb-2">
