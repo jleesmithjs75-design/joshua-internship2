@@ -4,5 +4,5 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-   base: 'joshua-internship2', 
+   base: '/joshua-internship2/', 
 });
