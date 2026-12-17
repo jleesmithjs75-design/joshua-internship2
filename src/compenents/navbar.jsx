@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import bookLogo from '/assets/book-logo.png';
 
-export default function Navbar() {
+export default function Navbar({ onOpenLogin }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeLink, setActiveLink] = useState('');
 
   const navLinks = [
     { label: 'Login', href: '#Login' },
@@ -11,10 +12,26 @@ export default function Navbar() {
     { label: 'Help', href: '#Help' },
   ];
 
+  const handleLinkClick = (e, label) => {
+    setActiveLink(label);
+    setMenuOpen(false);
+
+    if (label === 'Login') {
+      e.preventDefault();
+      if (onOpenLogin) {
+        onOpenLogin();
+      }
+    }
+  };
+
   return (
     <nav className="w-full bg-gray-50 px-6 py-4">
       <div className="w-full flex items-center">
-        <a href="#" className="flex items-center space-x-2.5 text-black">
+        <a
+          href="#"
+          onClick={() => setActiveLink('')}
+          className="flex items-center space-x-2.5 text-black"
+        >
           <img
             src={bookLogo}
             alt="Summaritist"
@@ -22,12 +39,18 @@ export default function Navbar() {
           />
         </a>
 
+        {/* Desktop Links */}
         <ul className="hidden md:flex items-center gap-8 ml-auto">
           {navLinks.map((link) => (
             <li key={link.label}>
               <a
                 href={link.href}
-                className="text-black hover:text-[#2bd97c] font-medium transition-colors"
+                onClick={(e) => handleLinkClick(e, link.label)}
+                className={`font-medium transition-colors ${
+                  activeLink === link.label
+                    ? 'text-[#2bd97c]'
+                    : 'text-black hover:text-[#2bd97c]'
+                }`}
               >
                 {link.label}
               </a>
@@ -35,6 +58,7 @@ export default function Navbar() {
           ))}
         </ul>
 
+        {/* Mobile Hamburger Button */}
         <button
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
@@ -54,6 +78,7 @@ export default function Navbar() {
         </button>
       </div>
 
+      {/* Mobile Dropdown Menu */}
       {menuOpen && (
         <div className="md:hidden bg-white border-t border-gray-200 px-6 py-4 mt-4 space-y-4 shadow-md">
           <ul className="flex flex-col space-y-3">
@@ -61,8 +86,12 @@ export default function Navbar() {
               <li key={link.label}>
                 <a
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="block text-gray-800 hover:text-[#2bd97c] font-medium py-1"
+                  onClick={(e) => handleLinkClick(e, link.label)}
+                  className={`block font-medium py-1 transition-colors ${
+                    activeLink === link.label
+                      ? 'text-[#2bd97c]'
+                      : 'text-gray-800 hover:text-[#2bd97c]'
+                  }`}
                 >
                   {link.label}
                 </a>
